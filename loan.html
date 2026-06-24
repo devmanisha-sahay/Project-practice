@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Loan EMI Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="calculator-container">
+        <div class="input-side">
+            <div class="calc-header">
+                <h2><i class="fa-solid fa-house-chimney text-primary"></i> Home Loan EMI Calculator</h2>
+                <p>Adjust the sliders to estimate your monthly loan repayments instantly.</p>
+            </div>
+
+            <div class="form-group">
+                <div class="label-row">
+                    <label for="amountInput">Loan Amount (₹)</label>
+                    <input type="number" id="amountInput" value="5000000" min="100000" max="100000000">
+                </div>
+                <input type="range" id="amountSlider" min="100000" max="100000000" step="50000" value="5000000" class="slider">
+                <div class="range-limits"><span>1 L</span><span>10 Cr</span></div>
+            </div>
+
+            <div class="form-group">
+                <div class="label-row">
+                    <label for="interestInput">Interest Rate (% P.A.)</label>
+                    <input type="number" id="interestInput" value="8.5" min="5" max="20" step="0.1">
+                </div>
+                <input type="range" id="interestSlider" min="5" max="20" step="0.1" value="8.5" class="slider">
+                <div class="range-limits"><span>5%</span><span>20%</span></div>
+            </div>
+
+            <div class="form-group">
+                <div class="label-row">
+                    <label for="tenureInput">Loan Tenure (Years)</label>
+                    <input type="number" id="tenureInput" value="20" min="1" max="30">
+                </div>
+                <input type="range" id="tenureSlider" min="1" max="30" step="1" value="20" class="slider">
+                <div class="range-limits"><span>1 Yr</span><span>30 Yrs</span></div>
+            </div>
+        </div>
+
+        <div class="results-side">
+            <h3 class="results-title">Breakdown Summary</h3>
+            
+            <div class="emi-display-box">
+                <span class="emi-title">Monthly EMI Payable</span>
+                <span class="emi-value" id="monthlyEmi">₹0</span>
+            </div>
+
+            <hr class="results-divider">
+
+            <div class="breakdown-list">
+                <div class="breakdown-item">
+                    <div class="item-label">
+                        <span class="dot principal-dot"></span>
+                        Principal Amount
+                    </div>
+                    <span class="item-val" id="breakdownPrincipal">₹0</span>
+                </div>
+                
+                <div class="breakdown-item">
+                    <div class="item-label">
+                        <span class="dot interest-dot"></span>
+                        Total Interest
+                    </div>
+                    <span class="item-val" id="breakdownInterest">₹0</span>
+                </div>
+
+                <div class="breakdown-item total-row">
+                    <div class="item-label">Total Amount Payable</div>
+                    <span class="item-val" id="breakdownTotal">₹0</span>
+                </div>
+            </div>
+
+            <button class="action-btn"><i class="fa-solid fa-file-invoice-dollar"></i> Apply Online Now</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
